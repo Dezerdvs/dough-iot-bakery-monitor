@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Панель керування — DoughIoT{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+
+    <!-- Ліва колонка: керування -->
+    <div class="card recipe-card">
+        <h2>Рецепт</h2>
+        <select id="recipe-select">
+            <option value="">— оберіть рецепт —</option>
+            {% for r in recipes %}
+                <option value="{{ r.id }}">{{ r.name }}</option>
+            {% endfor %}
+        </select>
+        <div id="recipe-info" class="recipe-info hidden">
+            <p class="recipe-desc"></p>
+            <div class="param-row">
+                <div><span class="lbl">Цільова T</span><span class="val target-temp">—</span> °C</div>
+                <div><span class="lbl">Цільова H</span><span class="val target-hum">—</span> %</div>
+                <div><span class="lbl">Подвоєння</span>×<span class="val target-ratio">—</span></div>
+            </div>
+            <ul class="ingredient-list"></ul>
+            <div class="total-weight">Загальна вага: <span class="val">—</span> г</div>
+        </div>
+
+        <div class="controls">
+            <button id="btn-start" class="btn primary">▶ Запустити</button>
+            <button id="btn-stop" class="btn warn" disabled>⏸ Зупинити</button>
+            <button id="btn-mix" class="btn" disabled>↻ Перемішати</button>
+            <button id="btn-finish" class="btn success" disabled>✓ Завершити</button>
+        </div>
+    </div>
+
+    <!-- Центр: ключові метрики -->
+    <div class="metrics-grid">
+        <div class="metric-card temp">
+            <div class="metric-label">Температура</div>
+            <div class="metric-value" id="m-temp">— <small>°C</small></div>
+            <div class="metric-sub" id="m-temp-target">ціль: —</div>
+        </div>
+        <div class="metric-card hum">
+            <div class="metric-label">Вологість</div>
+            <div class="metric-value" id="m-hum">— <small>%</small></div>
+            <div class="metric-sub" id="m-hum-target">ціль: —</div>
+        </div>
+        <div class="metric-card weight">
+            <div class="metric-label">Вага</div>
+            <div class="metric-value" id="m-weight">— <small>г</small></div>
+            <div class="metric-sub">тензодатчик HX711</div>
+        </div>
+        <div class="metric-card volume">
+            <div class="metric-label">Об'єм</div>
+            <div class="metric-value" id="m-volume">— <small>см³</small></div>
+            <div class="metric-sub" id="m-volume-ratio">×—</div>
+        </div>
+        <div class="metric-card activity">
+            <div class="metric-label">Активність дріжджів</div>
+            <div class="metric-value"><span id="m-activity">—</span></div>
+            <div class="bar"><div class="bar-fill" id="m-activity-bar"></div></div>
+        </div>
+        <div class="metric-card prediction">
+            <div class="metric-label">До готовності</div>
+            <div class="metric-value" id="m-eta">— <small>хв</small></div>
+            <div class="metric-sub">прогноз за моделлю</div>
+        </div>
+    </div>
+
+    <!-- Графік -->
+    <div class="card chart-card">
+        <div class="card-head chart-card-head">
+            <h2>Динаміка параметрів</h2>
+            <div class="range-toggle">
+                <button class="range-btn active" data-range="all">Вся сесія</button>
+                <button class="range-btn" data-range="30">30 хв</button>
+                <button class="range-btn" data-range="15">15 хв</button>
+                <button class="range-btn" data-range="5">5 хв</button>
+            </div>
+            <div class="legend-toggle">
+                <label><input type="checkbox" data-series="temp" checked> Температура</label>
+                <label><input type="checkbox" data-series="hum" checked> Вологість</label>
+                <label><input type="checkbox" data-series="vol" checked> Об'єм</label>
+                <label><input type="checkbox" data-series="pred" checked> Прогноз</label>
+            </div>
+        </div>
+        <div class="chart-wrap">
+            <canvas id="main-chart"></canvas>
+        </div>
+    </div>
+
+    <!-- Лог -->
+    <div class="card log-card">
+        <h2>Журнал подій</h2>
+        <div id="event-log" class="event-log"></div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=4"></script>
+{% endblock %}

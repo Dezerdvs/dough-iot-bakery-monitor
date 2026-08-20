@@ -1,0 +1,411 @@
+/* ===== Базові змінні та скидання ===== */
+:root {
+    --bg:        #f5f3ef;
+    --bg-card:   #ffffff;
+    --ink:       #2a2418;
+    --ink-soft:  #6c6557;
+    --line:      #e6e1d6;
+    --accent:    #b8732a;   /* колір хлібної кірочки */
+    --accent-2:  #d99a5b;
+    --warn:      #c45a2c;
+    --success:   #4a7c3a;
+    --info:      #3d6e8c;
+    --shadow:    0 1px 2px rgba(40,30,15,.04), 0 4px 16px rgba(40,30,15,.06);
+}
+
+[data-theme="dark"] {
+    --bg:        #1c1a16;
+    --bg-card:   #252219;
+    --ink:       #e8dfc8;
+    --ink-soft:  #8a7f6e;
+    --line:      #3a342a;
+    --accent:    #c8834a;
+    --accent-2:  #d99a5b;
+    --warn:      #d4673a;
+    --success:   #5a9448;
+    --info:      #4d84a8;
+    --shadow:    0 1px 3px rgba(0,0,0,.25), 0 4px 20px rgba(0,0,0,.35);
+}
+[data-theme="dark"] .topbar       { background: var(--bg-card); }
+[data-theme="dark"] select,
+[data-theme="dark"] input,
+[data-theme="dark"] textarea       { background: #1c1a16; color: var(--ink); }
+[data-theme="dark"] .btn           { background: #2e2b22; color: var(--ink); }
+[data-theme="dark"] .btn.primary   { background: var(--accent); color: #fff; }
+[data-theme="dark"] .btn.warn      { background: var(--warn);   color: #fff; }
+[data-theme="dark"] .btn.success   { background: var(--success); color: #fff; }
+[data-theme="dark"] .event-log     { background: #1c1a16; }
+[data-theme="dark"] .range-btn     { background: #2e2b22; color: var(--ink-soft); }
+[data-theme="dark"] .range-btn.active { background: var(--accent); color: #fff; }
+[data-theme="dark"] .pref-active   { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+[data-theme="dark"] .login-card    { background: var(--bg-card); }
+[data-theme="dark"] .modal-body    { background: var(--bg-card); }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+h1, h2, h3 { margin: 0 0 12px; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 24px; }
+h2 { font-size: 16px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+h3 { font-size: 15px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== Шапка ===== */
+.topbar {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    gap: 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+.logo { font-size: 22px; }
+.brand-text { font-weight: 700; font-size: 16px; }
+.brand-sub { color: var(--ink-soft); font-size: 12px; padding-left: 8px; border-left: 1px solid var(--line); }
+
+.nav { display: flex; gap: 4px; flex: 1; }
+.nav a {
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+.nav a.active, .nav a:hover { background: var(--bg); color: var(--ink); text-decoration: none; }
+
+.status-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--bg); font-size: 12px; font-weight: 500;
+}
+.status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #c0b8a8; }
+.status-pill.live .dot { background: var(--success); box-shadow: 0 0 0 3px rgba(74,124,58,.2); animation: pulse 2s infinite; }
+.status-pill.warn .dot { background: #e8a838; }
+.status-pill.error .dot { background: var(--warn); }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(74,124,58,0); } }
+
+/* ===== Контейнер ===== */
+.container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+/* ===== Картки ===== */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.card-head h2 { margin: 0; }
+
+/* ===== Сітка дашборду ===== */
+.dashboard {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "recipe metrics"
+        "recipe chart"
+        "log    chart";
+    gap: 20px;
+}
+
+.recipe-card { grid-area: recipe; }
+.metrics-grid { grid-area: metrics; }
+.chart-card  { grid-area: chart; }
+.log-card    { grid-area: log; }
+
+@media (max-width: 1000px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas: "recipe" "metrics" "chart" "log";
+    }
+}
+
+/* ===== Рецепт картка ===== */
+select, input, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color .15s;
+}
+select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+.recipe-info { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.recipe-info.hidden { display: none; }
+.recipe-desc { color: var(--ink-soft); font-size: 13px; margin: 0 0 12px; }
+
+.param-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.param-row > div {
+    flex: 1; min-width: 90px;
+    background: var(--bg); padding: 8px 10px; border-radius: 8px;
+}
+.param-row .lbl { display: block; font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+.param-row .val { font-weight: 600; font-size: 15px; }
+
+.ingredient-list { list-style: none; padding: 0; margin: 0 0 12px; font-size: 13px; }
+.ingredient-list li { padding: 4px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; }
+.ingredient-list li:last-child { border-bottom: none; }
+.ingredient-list em { color: var(--ink-soft); font-style: normal; }
+
+.total-weight { padding: 10px; background: var(--bg); border-radius: 8px; font-weight: 600; text-align: center; }
+
+/* ===== Кнопки ===== */
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .15s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.btn.primary:hover:not(:disabled) { background: #a06420; }
+.btn.warn { background: var(--warn); color: white; border-color: var(--warn); }
+.btn.success { background: var(--success); color: white; border-color: var(--success); }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+
+/* ===== Метрики ===== */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+@media (max-width: 700px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+.metric-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+}
+.metric-card.temp::before { background: #d96846; }
+.metric-card.hum::before { background: #3d8db5; }
+.metric-card.weight::before { background: #8b6c3f; }
+.metric-card.volume::before { background: #b8732a; }
+.metric-card.activity::before { background: #4a7c3a; }
+.metric-card.prediction::before { background: #6c5b8b; }
+
+.metric-label { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+.metric-value { font-size: 28px; font-weight: 700; line-height: 1.1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.metric-value small { font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+.metric-sub { font-size: 12px; color: var(--ink-soft); }
+
+.bar { background: var(--line); height: 5px; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--success); transition: width .4s; }
+
+/* ===== Графік ===== */
+.chart-wrap { position: relative; height: 320px; }
+.chart-wrap canvas { background: var(--bg-card); }
+.chart-card-head { justify-content: flex-start; gap: 16px; }
+.chart-card-head h2 { flex: 1; }
+.legend-toggle { display: flex; gap: 12px; font-size: 12px; color: var(--ink-soft); }
+.legend-toggle label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.range-toggle { display: flex; gap: 4px; }
+.range-btn {
+    padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: white; font-size: 11px; font-weight: 500; color: var(--ink-soft);
+    cursor: pointer; transition: all .15s;
+}
+.range-btn:hover { border-color: var(--accent); color: var(--accent); }
+.range-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+/* ===== Лог ===== */
+.event-log {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #faf8f3;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: 'SF Mono', Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.event-log .line { padding: 2px 0; }
+.event-log .time { color: var(--ink-soft); margin-right: 8px; }
+.event-log .info { color: var(--info); }
+.event-log .warn { color: var(--warn); font-weight: 600; }
+.event-log .success { color: var(--success); }
+
+/* ===== Сторінка рецептів ===== */
+.recipes-page .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.recipe-tile { display: flex; flex-direction: column; }
+.recipe-tile .tile-head { display: flex; justify-content: space-between; align-items: start; }
+.recipe-tile .actions { display: flex; gap: 4px; }
+.icon-btn { background: none; border: none; cursor: pointer; padding: 4px 6px; border-radius: 4px; }
+.icon-btn:hover { background: var(--bg); }
+.recipe-tile .desc { color: var(--ink-soft); font-size: 13px; }
+.recipe-tile .params { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.recipe-tile .params span { background: var(--bg); padding: 3px 8px; border-radius: 4px; }
+.recipe-tile ul { font-size: 13px; list-style: none; padding: 0; margin: 12px 0; flex: 1; }
+.recipe-tile ul li { padding: 2px 0; }
+.recipe-tile ul li em { color: var(--ink-soft); }
+.recipe-tile .tile-foot { padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+
+/* Модалка */
+.modal { position: fixed; inset: 0; background: rgba(20,15,10,.5); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal.hidden { display: none; }
+.modal-body { background: white; border-radius: 12px; padding: 24px; width: 95%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
+.modal-body label { display: block; margin-bottom: 12px; font-size: 13px; color: var(--ink-soft); }
+.modal-body label input, .modal-body label textarea, .modal-body label select { margin-top: 4px; }
+.modal-body .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+#ing-rows .ing-row { display: grid; grid-template-columns: 2fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: end; }
+
+/* ===== Таблиці ===== */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
+.data-table th { color: var(--ink-soft); font-weight: 500; text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
+.data-table tbody tr:hover { background: var(--bg); }
+
+.status { padding: 2px 8px; border-radius: 4px; font-size: 11px; text-transform: uppercase; font-weight: 600; }
+.status.finished { background: rgba(74,124,58,.15); color: var(--success); }
+.status.running  { background: rgba(184,115,42,.15); color: var(--accent); }
+.status.stopped  { background: rgba(196,90,44,.15); color: var(--warn); }
+
+.evt { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.evt.start, .evt.finish { background: rgba(74,124,58,.15); color: var(--success); }
+.evt.stop { background: rgba(196,90,44,.15); color: var(--warn); }
+.evt.auto_mix, .evt.manual_mix { background: rgba(61,110,140,.15); color: var(--info); }
+
+.back { font-size: 13px; color: var(--ink-soft); }
+.empty { text-align: center; color: var(--ink-soft); padding: 60px; }
+.session-detail .card { margin-bottom: 20px; }
+
+/* ===== Кнопка виходу ===== */
+.logout-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition: all .15s;
+}
+.logout-btn:hover { background: var(--bg); color: var(--warn); border-color: var(--warn); text-decoration: none; }
+
+/* ===== Сторінка логіну ===== */
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    background-image: radial-gradient(ellipse at 60% 20%, rgba(184,115,42,.08) 0%, transparent 60%),
+                      radial-gradient(ellipse at 20% 80%, rgba(184,115,42,.06) 0%, transparent 50%);
+}
+
+.login-wrap {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-card {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 48px 40px 40px;
+    box-shadow: 0 8px 40px rgba(40,30,15,.10);
+    text-align: center;
+}
+
+.login-logo { font-size: 52px; margin-bottom: 20px; line-height: 1; }
+
+.login-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 10px;
+}
+
+.login-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+}
+
+.login-notice {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    text-align: left;
+}
+.login-notice--ok { background: rgba(74,124,58,.12); color: var(--success); }
+.login-notice--err { background: rgba(196,90,44,.10); color: var(--warn); }
+
+.login-form { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.login-form input { font-size: 15px; padding: 11px 14px; }
+.login-btn { width: 100%; padding: 12px; font-size: 15px; font-weight: 600; }
+
+.login-footer { margin-top: 20px; font-size: 12px; color: var(--ink-soft); }
+
+/* ===== Сторінка налаштувань ===== */
+.settings-page .page-head { margin-bottom: 20px; }
+.settings-card { max-width: 480px; }
+.settings-hint { font-size: 13px; color: var(--ink-soft); margin: -4px 0 20px; }
+.settings-alert {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(196,90,44,.10);
+    color: var(--warn);
+    margin-bottom: 16px;
+}
+.settings-form { display: flex; flex-direction: column; gap: 16px; }
+.settings-form label { display: block; font-size: 13px; color: var(--ink-soft); }
+.settings-form label input { margin-top: 6px; }
+.settings-foot { display: flex; gap: 8px; margin-top: 8px; }

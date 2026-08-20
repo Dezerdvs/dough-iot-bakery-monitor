@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Сесія #{{ session_id }} — DoughIoT{% endblock %}
+
+{% block content %}
+<section class="session-detail">
+    <a href="{{ url_for('history_page') }}" class="back">← До списку</a>
+    <h1>Сесія #{{ session_id }}</h1>
+
+    <div class="card">
+        <h2>Графік параметрів</h2>
+        <canvas id="hist-chart" height="100"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Журнал подій</h2>
+        <table class="data-table">
+            <thead><tr><th>Час</th><th>Тип</th><th>Повідомлення</th></tr></thead>
+            <tbody>
+            {% for e in events %}
+                <tr>
+                    <td>{{ e.timestamp[:19].replace('T', ' ') }}</td>
+                    <td><span class="evt {{ e.event_type }}">{{ e.event_type }}</span></td>
+                    <td>{{ e.message }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+    const LOGS = {{ logs|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/session.js') }}"></script>
+{% endblock %}

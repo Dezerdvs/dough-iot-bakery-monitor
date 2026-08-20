@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Рецепти — DoughIoT{% endblock %}
+
+{% block content %}
+<section class="recipes-page">
+    <div class="page-head">
+        <h1>Управління рецептами</h1>
+        <button class="btn primary" id="btn-new-recipe">+ Новий рецепт</button>
+    </div>
+
+    <div class="recipe-grid">
+        {% for r in recipes %}
+        <div class="card recipe-tile" data-id="{{ r.id }}">
+            <div class="tile-head">
+                <h3>{{ r.name }}</h3>
+                <div class="actions">
+                    <button class="icon-btn edit" title="Редагувати">✎</button>
+                    <button class="icon-btn del" title="Видалити">🗑</button>
+                </div>
+            </div>
+            <p class="desc">{{ r.description or '—' }}</p>
+            <div class="params">
+                <span>T = {{ r.target_temperature }} °C</span>
+                <span>H = {{ r.target_humidity }} %</span>
+                <span>× {{ r.target_volume_ratio }}</span>
+            </div>
+            <ul>
+                {% for ing in r.ingredients %}
+                <li>{{ ing.name }} <em>— {{ ing.amount }} {{ ing.unit }}</em></li>
+                {% endfor %}
+            </ul>
+            <div class="tile-foot">Загалом: <b>{{ r.total_weight }}</b> г</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Модалка для додавання/редагування -->
+<div class="modal hidden" id="recipe-modal">
+    <div class="modal-body">
+        <h2 id="modal-title">Новий рецепт</h2>
+        <input type="hidden" id="r-id">
+        <label>Назва<input type="text" id="r-name" required></label>
+        <label>Опис<textarea id="r-desc" rows="2"></textarea></label>
+        <div class="row">
+            <label>Цільова T (°C)<input type="number" id="r-temp" value="32" step="0.5"></label>
+            <label>Цільова H (%)<input type="number" id="r-hum" value="75" step="1"></label>
+            <label>Подвоєння (×)<input type="number" id="r-ratio" value="2.0" step="0.1"></label>
+        </div>
+
+        <h3>Інгредієнти</h3>
+        <div id="ing-rows"></div>
+        <button class="btn" id="btn-add-ing">+ Додати інгредієнт</button>
+
+        <div class="modal-foot">
+            <button class="btn" id="btn-cancel">Скасувати</button>
+            <button class="btn primary" id="btn-save">Зберегти</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ALL_INGREDIENTS = {{ ingredients|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/recipes.js') }}"></script>
+{% endblock %}

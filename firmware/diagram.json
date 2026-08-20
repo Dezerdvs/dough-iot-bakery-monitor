@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Skrypnikov V.",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -60, "left": 200, "attrs": {} },
+    { "type": "wokwi-ds18b20", "id": "ds", "top": 20, "left": 200, "attrs": {} },
+    { "type": "wokwi-hx711", "id": "hx", "top": 100, "left": 200, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "us", "top": 180, "left": 200, "attrs": {} }
+  ],
+  "connections": [
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:15", "green", [] ],
+
+    [ "ds:VCC", "esp:3V3", "red", [] ],
+    [ "ds:GND", "esp:GND.1", "black", [] ],
+    [ "ds:DQ", "esp:4", "green", [] ],
+
+    [ "hx:VCC", "esp:5V", "red", [] ],
+    [ "hx:GND", "esp:GND.1", "black", [] ],
+    [ "hx:DT", "esp:18", "green", [] ],
+    [ "hx:SCK", "esp:19", "yellow", [] ],
+
+    [ "us:VCC", "esp:5V", "red", [] ],
+    [ "us:GND", "esp:GND.1", "black", [] ],
+    [ "us:TRIG", "esp:5", "green", [] ],
+    [ "us:ECHO", "esp:17", "yellow", [] ]
+  ],
+  "dependencies": {}
+}

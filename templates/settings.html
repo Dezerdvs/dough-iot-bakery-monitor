@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Налаштування — DoughIoT{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+    <div class="page-head">
+        <h1>Налаштування</h1>
+    </div>
+
+    <div class="card settings-card">
+        <h2>Зміна пароля</h2>
+        <p class="settings-hint">Після збереження вас буде автоматично виведено із системи.</p>
+
+        {% if error %}
+        <div class="settings-alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" class="settings-form">
+            <label>
+                Поточний пароль
+                <input type="password" name="current_password" autocomplete="current-password">
+            </label>
+            <label>
+                Новий пароль
+                <input type="password" name="new_password" autocomplete="new-password">
+            </label>
+            <label>
+                Підтвердження нового пароля
+                <input type="password" name="confirm_password" autocomplete="new-password">
+            </label>
+            <div class="settings-foot">
+                <button type="submit" class="btn primary">Зберегти та вийти</button>
+                <a href="{{ url_for('index') }}" class="btn">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

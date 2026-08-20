@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Історія сесій — DoughIoT{% endblock %}
+
+{% block content %}
+<section class="history-page">
+    <h1>Історія виробничих сесій</h1>
+
+    {% if not sessions %}
+        <p class="empty">Поки що жодної сесії не було.</p>
+    {% else %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Рецепт</th>
+                <th>Початок</th>
+                <th>Завершення</th>
+                <th>Статус</th>
+                <th>Вага (г)</th>
+                <th>Об'єм (см³)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sessions %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.recipe_name or '—' }}</td>
+                <td>{{ s.started_at[:19].replace('T', ' ') }}</td>
+                <td>{{ (s.finished_at or '—')[:19].replace('T', ' ') if s.finished_at else '—' }}</td>
+                <td><span class="status {{ s.status }}">{{ s.status }}</span></td>
+                <td>{{ '%.1f' % s.ready_dough_weight if s.ready_dough_weight else '—' }}</td>
+                <td>{{ '%.1f' % s.ready_dough_volume if s.ready_dough_volume else '—' }}</td>
+                <td><a href="{{ url_for('session_detail', session_id=s.id) }}" class="btn small">Деталі</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</section>
+{% endblock %}

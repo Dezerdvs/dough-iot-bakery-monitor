@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вхід — DoughIoT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="login-wrap">
+        <div class="login-card">
+            <div class="login-logo">🥖</div>
+            <h1 class="login-title">Автоматизована система управління сходженням тіста</h1>
+            <p class="login-sub">Введіть пароль для доступу</p>
+
+            {% if changed %}
+            <div class="login-notice login-notice--ok">Пароль змінено — увійдіть знову.</div>
+            {% endif %}
+            {% if error %}
+            <div class="login-notice login-notice--err">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" class="login-form">
+                <input type="password" name="password" placeholder="Пароль" autofocus autocomplete="current-password">
+                <button type="submit" class="btn primary login-btn">Увійти</button>
+            </form>
+        </div>
+        <p class="login-footer">DoughIoT &copy; 2025</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pkill -f \"python app.py\")",
+      "Bash(python app.py)",
+      "PowerShell(Get-Process python -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force)",
+      "PowerShell(Start-Process python -ArgumentList \"app.py\" -WorkingDirectory \"E:\\\\Projects\\\\dough_iot\" -WindowStyle Hidden)",
+      "PowerShell(Invoke-WebRequest http://127.0.0.1:5000 -UseBasicParsing -TimeoutSec 5)"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}IoT-пекарня{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo">🥖</span>
+            <span class="brand-text">DoughIoT</span>
+            <span class="brand-sub">система управління сходженням тіста</span>
+        </div>
+        <nav class="nav">
+            <a href="{{ url_for('index') }}" class="{% if request.endpoint=='index' %}active{% endif %}">Панель</a>
+            <a href="{{ url_for('recipes_page') }}" class="{% if request.endpoint=='recipes_page' %}active{% endif %}">Рецепти</a>
+            <a href="{{ url_for('history_page') }}" class="{% if request.endpoint=='history_page' %}active{% endif %}">Історія</a>
+            <a href="{{ url_for('settings_page') }}" class="{% if request.endpoint=='settings_page' %}active{% endif %}">Налаштування</a>
+        </nav>
+        <div class="status-pill" id="connection-status">
+            <span class="dot"></span><span id="conn-text">Очікування…</span>
+        </div>
+        <a href="{{ url_for('logout') }}" class="logout-btn" title="Вийти">&#x2192;</a>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
