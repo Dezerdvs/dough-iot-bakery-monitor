@@ -1,5 +1,7 @@
 # DoughIoT — IoT Bakery Fermentation Monitor
 
+![CI](https://github.com/Dezerdvs/dough-iot-bakery-monitor/actions/workflows/ci.yml/badge.svg)
+
 A full-stack IoT web application that monitors bread dough fermentation in real time, predicts when the dough will be ready, and automatically signals a "punch down" (knead) event. Built as a Bachelor's thesis project (Taras Shevchenko National University of Kyiv, IoT Software Technologies program, 2025).
 
 ## What it does
